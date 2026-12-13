@@ -53,4 +53,4 @@ BigQuery · Power BI · Chart.js · Google Data Studio (Looker Studio)
 - Email: andrea.barduani@gmail.com
 - LinkedIn: https://www.linkedin.com/in/andrea-barduani-b76a7719a/
 - GitHub: https://github.com/andreabarduani-ui
-- CV: https://docs.google.com/document/d/1Ep9fzLmezB8vfBo2t9P-FeNKGO64nIWL/edit?usp=sharing&ouid=101196647938047170540&rtpof=true&sd=true
+- CV: files/cv-andrea-barduani.pdf (PDF in files/)
