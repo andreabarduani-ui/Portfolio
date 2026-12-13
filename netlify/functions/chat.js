@@ -70,7 +70,8 @@ exports.handler = async (event) => {
     return { statusCode: 405, headers: cors(), body: JSON.stringify({ reply: "Usa POST con {\"message\": \"...\"}." }) };
   }
   if (!MISTRAL_API_KEY) {
-    return { statusCode: 500, headers: cors(), body: JSON.stringify({ reply: "Chat non configurata lato server (manca MISTRAL_API_KEY)." }) };
+    // diagnostica segura: solo booleani, mai valori
+    return { statusCode: 500, headers: cors(), body: JSON.stringify({ reply: "Chat non configurata lato server (manca MISTRAL_API_KEY).", debug: { has_key: !!MISTRAL_API_KEY, has_site_url: !!SITE_URL, model: MODEL } }) };
   }
   const ip = event.headers["x-nf-client-connection-ip"] || event.headers["client-ip"] || "unknown";
   if (tooMany(ip)) {
