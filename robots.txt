@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace with your real Netlify URL after first deploy (Site settings > Domain).
 Sitemap: https://andreabarduani-ui.netlify.app/sitemap.xml

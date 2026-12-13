@@ -1,0 +1,295 @@
+[
+  {
+    "slug": "student-import-generator",
+    "title": "Student Import Generator",
+    "description": "Converts the student data-collection spreadsheet into the platform-ready import file, enriching each record by parsing the Italian tax ID (codice fiscale): gender, birth town and birth province, resolved through an embedded national municipality database (Belfiore). CLI with argparse (course ID, company VAT number, site, intermediary, ATECO code). Phase 1 — Program Launch.",
+    "tech": [
+      "Python",
+      "pandas",
+      "openpyxl"
+    ],
+    "outcome": "Manual enrollment prep required retyping every field and looking up birth places by hand; the tool cuts it to a single command and eliminates typos on hundreds of rows per course edition.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/student-import-generator",
+      "live": null
+    }
+  },
+  {
+    "slug": "adhesion-letter-compiler",
+    "title": "Adhesion Letter Compiler",
+    "description": "Fills the official Word adhesion-letter template from an Excel data sheet, producing one personalized letter for every trainee–company pair. Fields are written centered inside their boxes using tab-stop positions computed from the geometry of the original PDF layout; the template is never modified. Phase 1 — Program Launch.",
+    "tech": [
+      "Python",
+      "python-docx",
+      "openpyxl"
+    ],
+    "outcome": "What used to be days of retyping letters for each course edition is now a two-second batch job with pixel-accurate alignment.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/adhesion-letter-compiler",
+      "live": null
+    }
+  },
+  {
+    "slug": "apprenticeship-quote-generator",
+    "title": "Apprenticeship Quote Generator",
+    "description": "Generates complete economic offers for private apprenticeship courses from a faithful copy of the official template (logo, header, footer, fonts preserved). Price calculation: unit price × participants with \"best offer\" rounding to the nearest hundred; progressive offer numbering per year persisted in a JSON counter; if the calendar is not agreed yet, it rebuilds the course calendar Excel as a formatted 6-column Word table. Output: output/Offerta_<Company>_<YYYYMMDD>.docx. Phase 1 — Program Launch.",
+    "tech": [
+      "Python",
+      "python-docx",
+      "openpyxl"
+    ],
+    "outcome": "Each quote went from manual editing of a Word file (with numbering mistakes and stale dates) to a guided, consistent, automatically-numbered generation.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/apprenticeship-quote-generator",
+      "live": null
+    }
+  },
+  {
+    "slug": "financial-plan-builder",
+    "title": "Financial Plan Builder",
+    "description": "Two complementary tools for the financial budget of funded training plans: financial_plan_builder.py generates Scheda_Finanziaria_Template.xlsx with the funding body's official cost items (A1–A10, B1–B10), live formulas, yellow input cells, automatic totals and traffic-light constraint checks (teaching ≤ 35%, delivery ≥ 40%, overhead ≤ 25%) plus a simulator for missing hours; add_budget_calculator.py adds a \"Calcolatore\" sheet to an existing budget workbook without touching the original sheets. Phase 1 — Program Launch.",
+    "tech": [
+      "Python",
+      "openpyxl"
+    ],
+    "outcome": "Budgets used to be checked by hand against the fund's percentage rules; the calculator sheet turns compliance into a glance-at-a-traffic-light check.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/financial-plan-builder",
+      "live": null
+    }
+  },
+  {
+    "slug": "elearning-hours-monitor",
+    "title": "E-Learning Hours Monitor (v17)",
+    "description": "Computes each student's actual e-learning hours from platform access logs, stripping out non-countable time: after 19:00, weekends, early mornings (06:00–07:40) and beyond the 8h/day cap (10-minute tolerance). Handles the platform PDF quirk of truncating names at ~19 characters via token-based fuzzy matching. Output: one workbook sheet per month plus a general summary with the 150-hour per-student cap, logos and styling applied automatically. ~1,800 lines, refined over 17 versions of real-world use. Phase 2 — Delivery.",
+    "tech": [
+      "Python",
+      "pandas",
+      "openpyxl",
+      "fuzzy matching"
+    ],
+    "outcome": "Reconciling two inconsistent sources by hand for dozens of students each month was the single most error-prone task in the whole pipeline; this tool ended that.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/elearning-hours-monitor",
+      "live": null
+    }
+  },
+  {
+    "slug": "tutoring-hours-distributor",
+    "title": "Tutoring Hours Distributor",
+    "description": "Distributes tutoring hours across the months of an internship, producing a proposal that respects every operational constraint: 4 hours/month cap, allowed time windows, weekends excluded, tutor's actual availability (availability-aware allocation flows overflow hours into the next month). Matches interns with fuzzy name matching. Output: a proposal workbook with the same layout as the real timesheet plus a text report — originals are never modified (two-step workflow). Phase 2 — Delivery.",
+    "tech": [
+      "Python",
+      "openpyxl",
+      "fuzzy matching"
+    ],
+    "outcome": "Month-by-month hour allocation used to take an afternoon per tutor and was still wrong on edge cases (late-starting internships); now it is a proposal to review, not a spreadsheet to build.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/tutoring-hours-distributor",
+      "live": null
+    }
+  },
+  {
+    "slug": "attendance-register-filler",
+    "title": "Attendance Register Filler",
+    "description": "Fills the official PDF attendance register of training courses from session attendance Excel reports — the most-used tool of the whole portfolio: colleagues run it with a double click. Extracts the student list from the register itself (single source of truth, two page layouts supported), matches students to each session report with normalized surname+name comparison and ≥80% similarity, and writes PRESENT/ABSENT in the exact entry/exit cells. Archives processed inputs in elaborati/<timestamp>/ and ships with a COMPILA.bat launcher. Phase 2 — Delivery.",
+    "tech": [
+      "Python",
+      "pdfplumber",
+      "PyMuPDF",
+      "openpyxl"
+    ],
+    "outcome": "Compiling 57 students × dozens of session pages by hand each month was pure typing work with real error risk; it is now automatic, consistent and auditable.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/attendance-register-filler",
+      "live": null
+    }
+  },
+  {
+    "slug": "certificate-manager",
+    "title": "Certificate Manager",
+    "description": "Four-command pipeline (dividi, organizza, riorganizza, tutto) that takes certificates from bulk print to company-organized archives, reading names from the documents themselves after \"Si attesta che\". Name matching is exact first, then fuzzy within the edition (avoids homonyms across editions), with a _DA_VERIFICARE folder for leftovers. Phase 3 — Reporting.",
+    "tech": [
+      "Python",
+      "pypdf",
+      "pandas",
+      "xlrd",
+      "openpyxl"
+    ],
+    "outcome": "Hundreds of certificates per edition went from a morning of manual splitting and filing (with real privacy risk of mis-filed documents) to a single command with a verifiable audit trail.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/certificate-manager",
+      "live": null
+    }
+  },
+  {
+    "slug": "transparency-certificates",
+    "title": "Transparency Certificates",
+    "description": "Generates the end-of-course \"acquired skills\" certificates — the official transparency document certifying each participant's learning outcomes. Reads the Word template and the master Excel, fills only the empty value cells of the template tables (institution and responsible-person data are never touched), and saves one certificate per participant named by surname. The template is never modified. Phase 3 — Reporting.",
+    "tech": [
+      "Python",
+      "python-docx",
+      "openpyxl"
+    ],
+    "outcome": "Dozens of certificates per course used to be filled one by one from a roster; now one command, zero transcription errors, consistent formatting.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/transparency-certificates",
+      "live": null
+    }
+  },
+  {
+    "slug": "timesheet-generator",
+    "title": "Project Timesheet Generator",
+    "description": "Compiles the official monthly timesheets of publicly-funded internship programs (attachment A.7 format) from intern records and tutor hour reports: one Excel file per intern per month plus a single workbook with one sheet per month; extends the official template on a copy (\"v2\") — the original template is never modified; program assignment per intern is driven by a YAML configuration; supports --dry-run and --solo-unici. Phase 3 — Reporting.",
+    "tech": [
+      "Python",
+      "openpyxl",
+      "PyYAML"
+    ],
+    "outcome": "One file per intern per month, manually copied from the template and filled from scattered sources — now generated in batch with a dry-run mode for verification before writing anything.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/timesheet-generator",
+      "live": null
+    }
+  },
+  {
+    "slug": "funding-call-scraper",
+    "title": "Funding Call Scraper",
+    "description": "Monitors the websites of the 9 main Italian interprofessional training funds and finds open funding calls above a budget threshold, exported as a ready-to-read Excel report (Riepilogo / All calls / Target sheets). Two-level scraping: level 1 discovers call links on list pages, level 2 extracts full text from detail pages; funding amount extracted with three confidence patterns, parsing the Italian number format; flags calls above a configurable threshold (default €800,000); respects robots.txt. Cross-cutting utility.",
+    "tech": [
+      "Python",
+      "requests",
+      "BeautifulSoup",
+      "pandas"
+    ],
+    "outcome": "Checking nine fund websites by hand every week became a single command that produces a filtered, sorted report of the opportunities that matter.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/funding-call-scraper",
+      "live": null
+    }
+  },
+  {
+    "slug": "regulation-search",
+    "title": "Regulation Search Engine",
+    "description": "Interactive search engine inside funding-body manuals, calls and guidelines: indexes any regulation PDF page by page, offers predefined research categories with tuned keyword sets (plan variations, reporting deadlines and documents, eligible costs, training modes, state-aid regimes and more) plus free-text search; every hit returns page number + surrounding context so the answer can be verified on the source immediately. Cross-cutting utility.",
+    "tech": [
+      "Python",
+      "pdfplumber",
+      "pypdf"
+    ],
+    "outcome": "\"What does this fund's manual allow on cost variations?\" used to mean re-reading 100-page PDFs; now it is a menu-driven lookup that always cites the page.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/regulation-search",
+      "live": null
+    }
+  },
+  {
+    "slug": "social-graphics-pipeline",
+    "title": "Apprendistato Studio — LinkedIn Content Utility",
+    "description": "Small, local-first web app for drafting LinkedIn content about apprenticeship: turns a short brief into an editable Italian post, a prompt for an external image-generation service, and a clean, downloadable 1080 × 1350 branded graphic (PNG or SVG). No installation, build step, server, network access, API key or third-party dependency required; no backend and no external requests.",
+    "tech": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "outcome": "Workflow from topic/audience/key message to reviewed LinkedIn copy, visual prompt and exportable branded graphic — all processed in the browser, with no data leaving the machine.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/social-graphics-pipeline",
+      "live": "https://andreabarduani-ui.github.io/Portfolio/projects/social-graphics-pipeline/"
+    }
+  },
+  {
+    "slug": "csr-energy-dashboard",
+    "title": "CSR Energy & Emissions Intelligence",
+    "description": "Interactive dashboard on corporate energy use and emissions intensity across listed US energy-intensive sectors — KPIs, top-15 intensity ranking, 5-year trend and SIC breakdown across 5,000 companies, 260 countries and a 2015–2018 window. Pipeline: Google Cloud/BigQuery for data preparation, Power BI for analysis, Chart.js for the web export (single-file index.html + data/*.json; works offline for KPIs/table with embedded fallback). Sources: World Bank WDI and SEC EDGAR company filings. Personal design project, not an official thesis.",
+    "tech": [
+      "BigQuery",
+      "Power BI",
+      "Chart.js",
+      "World Bank WDI",
+      "SEC EDGAR"
+    ],
+    "outcome": "Makes a large energy/emissions dataset usable: a data-storytelling tool for comparison and exploration with KPIs, rankings and trends. Dedicated page at dashboard/; legacy Pages URL at projects/csr-energy-dashboard/.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/csr-energy-dashboard",
+      "live": "https://andreabarduani-ui.github.io/Portfolio/dashboard/"
+    }
+  },
+  {
+    "slug": "data-studio-dashboard",
+    "title": "Data Studio Dashboard",
+    "description": "Interactive dashboard built with Google Data Studio (Looker Studio): connected data sources, dynamic filters and charts for exploring the data behind the analysis.",
+    "tech": [
+      "Google Data Studio (Looker Studio)",
+      "Data visualization"
+    ],
+    "outcome": "A connected, filterable dashboard view over the analysis dataset, published as a shareable Looker Studio report.",
+    "links": {
+      "repo": null,
+      "live": "https://datastudio.google.com/reporting/d787ca46-5f8c-449d-9c3d-47bf7164d82f/page/3ucKF"
+    }
+  },
+  {
+    "slug": "nbc-store-marketing-analysis",
+    "title": "NBC Store — Marketing Analysis",
+    "description": "Sapienza University project work: communication audit, target profiling, PESTLE and SWOT, competitor benchmarking and growth strategies for the New York store and e-commerce. Case study — challenge: turn a broad retail brief into a focused communication and growth direction; deliverable: a 42-slide strategy deck with positioning and channel recommendations.",
+    "tech": [
+      "Market research",
+      "PESTLE / SWOT",
+      "Canva"
+    ],
+    "outcome": "A 42-slide strategy presentation with positioning and channel recommendations, from audience profiling and communication audit to PESTLE, SWOT and competitor benchmarking.",
+    "links": {
+      "repo": null,
+      "live": "https://andreabarduani-ui.github.io/Portfolio/files/sapienza-nbc-marketing-analysis.pdf"
+    }
+  },
+  {
+    "slug": "milano-sport-future-moves",
+    "title": "Future Moves — Milano Sport",
+    "description": "Group market research: fitness industry macro-trends, best practices from innovative sports centers, aquatic activities focus and new course formats for the 2026 season. 44-slide university-corporate research presentation.",
+    "tech": [
+      "Market research",
+      "Trend analysis",
+      "Canva"
+    ],
+    "outcome": "A 44-slide research deck covering macro-trends, benchmarking of innovative sports centers and new course formats for the 2026 season.",
+    "links": {
+      "repo": null,
+      "live": "https://andreabarduani-ui.github.io/Portfolio/files/milano-sport-future-moves.pdf"
+    }
+  },
+  {
+    "slug": "kaidra",
+    "title": "Kaidra — Identity Visibility Concept",
+    "description": "Web UI/UX concept: a web app that unifies identity data from every system (HR, directories, business apps — 60+ pre-built connectors) into one source of truth, with an identity graph to monitor, certify and remediate access in real time. EU-hosted; NIS 2, ISO 27001, SOC 2 Type II, GDPR by design; includes an in-browser simulated console demo (fictional data). Fictional brand, concept redesign study, non-commercial.",
+    "tech": [
+      "Figma",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "outcome": "A full concept site designed in Figma and built as a live static page (hero variants, process rail, identity graph, console demo, connector catalog), openable at projects/kaidra/.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects",
+      "live": "https://andreabarduani-ui.github.io/Portfolio/projects/kaidra/"
+    }
+  },
+  {
+    "slug": "ai-assistant",
+    "title": "Portfolio AI Assistant (v0)",
+    "description": "Rule-based, English-only assistant for the portfolio: points to the right project, dashboard, CV or contact among the 19 projects. $0, no backend, no keys — runs entirely in the browser (chat-widget.js keyword matching with inline fallback and optional same-origin demo-data/*.json fetch, CSP connect-src 'self'). demo-data/ holds static pre-computed outputs from the e-learning monitor, funding scraper and regulation search sample outputs. Planned: v1 LLM backend, v2 Telegram /demo on allowlisted WSL2.",
+    "tech": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "rule-based (no LLM)",
+      "runs in browser, no keys"
+    ],
+    "outcome": "An assistant you can ask in English about any of the 19 projects, the energy dashboard, the CV or contacts; no data leaves your browser.",
+    "links": {
+      "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/ai-assistant",
+      "live": "https://andreabarduani-ui.github.io/Portfolio/projects/ai-assistant/"
+    }
+  }
+]
