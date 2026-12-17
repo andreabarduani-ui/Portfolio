@@ -277,16 +277,16 @@
   },
   {
     "slug": "ai-assistant",
-    "title": "Portfolio AI Assistant (v0)",
-    "description": "Rule-based, English-only assistant for the portfolio: points to the right project, dashboard, CV or contact among the 19 projects. $0, no backend, no keys — runs entirely in the browser (chat-widget.js keyword matching with inline fallback and optional same-origin demo-data/*.json fetch, CSP connect-src 'self'). demo-data/ holds static pre-computed outputs from the e-learning monitor, funding scraper and regulation search sample outputs. Planned: v1 LLM backend, v2 Telegram /demo on allowlisted WSL2.",
+    "title": "Script Showcase & CV (code + input → output)",
+    "description": "CodePen-embed-style showcase of the 13 automation tools: pick a tool tab and see the real source excerpt (around source_ref), the sample input file and the recorded console output of an offline sandbox run, plus the full CV (PDF at files/cv-andrea-barduani.pdf). $0, no backend, no keys, no fetch — data is inline in showcase-data.js (generated from the real projects/* sources and demo-data/*.json), so the page also works from file://. No chat widget anymore.",
     "tech": [
       "JavaScript",
       "HTML",
       "CSS",
-      "rule-based (no LLM)",
-      "runs in browser, no keys"
+      "built-in syntax highlighter (no library)",
+      "static inline data, no keys"
     ],
-    "outcome": "An assistant you can ask in English about any of the 19 projects, the energy dashboard, the CV or contacts; no data leaves your browser.",
+    "outcome": "A single page where visitors see how each script works (code → input → output) and read the CV; no data leaves the browser.",
     "links": {
       "repo": "https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/ai-assistant",
       "live": "https://andreabarduani-ui.github.io/Portfolio/projects/ai-assistant/"

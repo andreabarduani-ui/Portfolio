@@ -1,19 +1,26 @@
-# Portfolio AI Assistant (v0)
+# Script showcase & CV (formerly Portfolio AI Assistant v0)
 
-Rule-based English-only assistant for Andrea Barduani's portfolio: 18 projects, energy dashboard, CV and contacts. $0, no backend, no keys — runs entirely in your browser.
+CodePen-embed-style showcase of the 13 automation tools: pick a tool tab and see
+the **real code** (excerpt from `projects/<tool>/`), the **sample input** and the
+**recorded console output** of an offline sandbox run — all on one page. Below
+the showcase, the full **CV** (also as PDF at `files/cv-andrea-barduani.pdf`).
 
-v0 is English-only, rule-based, isolated: no keys, no backend, $0 static demo with pre-computed demo-data JSON.
-Planned: v1 LLM backend with grounded answers, v2 Telegram /demo on allowlisted WSL2 (real execution isolated, never via public site).
+$0, no backend, no keys, no fetch: everything is inline (`showcase-data.js`,
+generated from the real sources + `demo-data/*.json`) — the page even works
+opened from disk (`file://`).
 
 ## What it is
 
-- `index.html` — isolated assistant page (EN only), links back to portfolio.
-- `chat-widget.js` — keyword matching, inline fallback demo, optional same-origin `demo-data/*.json` fetch (CSP `connect-src 'self'`).
-- `chat-widget.css` — minimal styles reusing site variables.
-- `demo-data/` — static pre-computed outputs (no live Python, no scraping):
-  - `elearning-hours-monitor.json` (from `projects/elearning-hours-monitor/sample-output.md`)
-  - `funding-call-scraper.json` (from `projects/funding-call-scraper/sample-output.md`)
-  - `regulation-search.json` (from `projects/regulation-search/sample-output.md`)
+- `index.html` — showcase page + CV section + verified sources + mailto contact panel.
+- `showcase-data.js` — **generated** data (`window.__showcaseData`): per tool the
+  code excerpt around `source_ref`, `cmd`, fixture lines, transcript lines, links.
+  Regenerate with the project generator script; do not edit by hand.
+- `showcase.js` — tab switching, tiny built-in Python/JS syntax highlighter (no
+  library), console replay, local drag&drop file preview (never uploaded).
+- `showcase.css` — CodePen-style layout (bar with dots, tool tabs, dark editor,
+  Result pane with dark console).
+- `demo-data/` — static pre-computed sample outputs (no live Python, no scraping),
+  linked from the page as downloadable JSON.
 
 ## Run locally
 

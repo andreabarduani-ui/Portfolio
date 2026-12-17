@@ -2,8 +2,9 @@
 * text=auto
 index.html eol=lf
 projects/ai-assistant/index.html eol=lf
-projects/ai-assistant/chat-widget.js eol=lf
-projects/ai-assistant/chat-widget.css eol=lf
+projects/ai-assistant/showcase.js eol=lf
+projects/ai-assistant/showcase-data.js eol=lf
+projects/ai-assistant/showcase.css eol=lf
 projects/ai-assistant/demo-data/*.json eol=lf
 *.md eol=lf
 *.css eol=lf

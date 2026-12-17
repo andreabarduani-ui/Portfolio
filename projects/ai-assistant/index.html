@@ -3,22 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio AI assistant — Andrea Barduani</title>
+    <title>Script showcase &amp; CV — Andrea Barduani</title>
     <meta
       name="description"
-      content="English assistant for Andrea Barduani's portfolio: 19 projects, energy dashboard, CV and contacts. Runs entirely in your browser, no keys."
+      content="CodePen-style showcase of Andrea Barduani's automation scripts: pick a tool and see the real code, the sample input and the recorded output. Plus the full CV (PDF). Data-driven marketing professional with project management skills."
     />
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23fdfcf9'/><text x='50' y='70' font-family='Arial,sans-serif' font-size='54' text-anchor='middle' fill='%230d5794'>AB</text></svg>"
     />
     <link rel="stylesheet" href="../../css/site.css" />
-    <link rel="stylesheet" href="chat-widget.css" />
+    <link rel="stylesheet" href="showcase.css" />
   </head>
   <body>
     <a
       class="skip-link"
-      href="#ai-chat"
+      href="#showcase"
       style="
         position: absolute;
         left: 12px;
@@ -34,7 +34,7 @@
       "
       onfocus="this.style.top = '12px'"
       onblur="this.style.top = '-48px'"
-      >Skip to chat</a
+      >Skip to the showcase</a
     >
 
     <header>
@@ -50,7 +50,7 @@
       </div>
     </header>
 
-    <!-- ============ AI ASSISTANT ============ -->
+    <!-- ============ SCRIPT SHOWCASE ============ -->
     <section id="assistant">
       <div class="wrap">
         <div class="sec-head">
@@ -64,283 +64,318 @@
               margin-bottom: 18px;
             "
           >
-            English assistant — no keys
+            Code · input → output · recorded offline runs
           </p>
-          <h1>Portfolio AI assistant</h1>
+          <h1>See how the scripts work</h1>
           <p style="margin-top: 10px; color: var(--ink-soft)">
-            Ask in English about any of the 19 projects, the energy dashboard,
-            the CV or contacts. Matching runs entirely in your browser —
-            no data leaves this page, no external fetch, no keys.
+            Pick a tool below: real code on the left, sample input and the
+            recorded console output on the right — like an embedded pen, all
+            on one page. Outputs are pre-computed from offline sandbox runs
+            with fictional data: nothing runs on a server and no data leaves
+            this page.
             <a href="../../#projects">Back to all projects &rarr;</a>
           </p>
         </div>
 
-        <div class="ai-layout">
-          <div class="ai-chat" id="ai-chat">
-            <div
-              class="ai-messages"
-              id="ai-messages"
-              role="log"
-              aria-live="polite"
-              aria-label="Assistant messages"
-            ></div>
-            <div class="ai-chips" role="group" aria-label="Suggested questions">
-              <button
-                class="ai-chip"
-                type="button"
-                data-ai-chip="E-learning hours"
-              >
-                E-learning hours
-              </button>
-              <button
-                class="ai-chip"
-                type="button"
-                data-ai-chip="How do you automate?"
-              >
-                How do you automate?
-              </button>
-              <button class="ai-chip" type="button" data-ai-chip="Contact">
-                Contact
-              </button>
-              <button
-                class="ai-chip ai-chip--random"
-                type="button"
-                id="ai-random"
-              >
-                Surprise me: random automation
-              </button>
-            </div>
-            <form class="ai-form" id="ai-form">
-              <input
-                id="ai-input"
-                type="text"
-                name="q"
-                autocomplete="off"
-                placeholder='Ask about "e-learning hours" or "funding calls"'
-                aria-label="Ask the assistant"
-              />
-              <button type="submit">Send</button>
-            </form>
+        <!-- CodePen-style embed card (filled by showcase.js) -->
+        <div class="pen" id="showcase">
+          <div class="pen-bar">
+            <span class="pen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pen-title" id="pen-title"
+              ><b>Andrea Barduani</b> — automation scripts</span
+            >
+            <a
+              class="pen-gh"
+              id="pen-gh"
+              href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects"
+              target="_blank"
+              rel="noopener"
+              >View on GitHub &#8599;</a
+            >
+          </div>
 
-            <div class="ai-examples" id="ai-examples">
-              <p class="ai-examples-title">Try an input → output example</p>
-              <div
-                class="ai-options"
-                role="group"
-                aria-label="Example tools"
-              >
+          <div
+            class="pen-tabs"
+            id="pen-tabs"
+            role="tablist"
+            aria-label="Automation tools"
+          ></div>
+
+          <div class="pen-body">
+            <div class="pen-editor">
+              <div class="pen-ed-tabs" role="tablist" aria-label="Editor file">
                 <button
-                  class="ai-option"
+                  class="pen-ed-tab"
                   type="button"
-                  data-example="elearning-hours-monitor"
+                  role="tab"
+                  data-pane="code"
+                  id="tab-code"
+                  aria-selected="true"
                 >
-                  E-learning monitoring
+                  script.py
                 </button>
                 <button
-                  class="ai-option"
+                  class="pen-ed-tab"
                   type="button"
-                  data-example="funding-call-scraper"
+                  role="tab"
+                  data-pane="input"
+                  id="tab-input"
+                  aria-selected="false"
                 >
-                  Funding scraper
-                </button>
-                <button
-                  class="ai-option"
-                  type="button"
-                  data-example="regulation-search"
-                >
-                  Regulation search
+                  input.txt
                 </button>
               </div>
-              <div
-                class="ai-example-panel"
-                id="ai-example-panel"
-                hidden
-              >
-                <h3 id="ai-example-title">Example</h3>
-                <div class="ai-example-block">
-                  <p class="ai-example-label">Sample input</p>
-                  <pre
-                    class="ai-example-pre"
-                    id="ai-example-input"
-                  ></pre>
-                  <p class="out-note">
-                    <a href="#" id="ai-example-input-dl" download
-                      >Download sample input</a
-                    >
-                  </p>
-                </div>
-                <div class="ai-example-block">
-                  <p class="ai-example-label">
-                    Check your own file (preview only, stays in this
-                    page)
-                  </p>
-                  <div
-                    class="ai-dropzone"
-                    id="ai-dropzone"
-                    tabindex="0"
-                    role="button"
-                    aria-label="Drop a text file here for a local preview. Nothing is uploaded."
-                  >
-                    <p>Drag &amp; drop a .txt or .csv file here, or</p>
-                    <label class="ai-browse" for="ai-file"
-                      >choose a file</label
-                    >
-                    <input
-                      type="file"
-                      id="ai-file"
-                      accept=".txt,.csv,.md"
-                      hidden
-                    />
-                    <p class="ai-drop-hint">
-                      Max 500KB. Preview only — the file never leaves
-                      this page.
-                    </p>
-                  </div>
-                  <p
-                    class="ai-drop-preview"
-                    id="ai-drop-preview"
-                    aria-live="polite"
-                  ></p>
-                  <p
-                    class="ai-drop-warn"
-                    id="ai-drop-warn"
-                    role="alert"
-                    hidden
-                  ></p>
-                </div>
-                <div class="ai-example-block">
-                  <button
-                    class="ai-run"
-                    type="button"
-                    id="ai-run-example"
-                  >
-                    Run example
-                  </button>
-                </div>
-                <div
-                  class="ai-example-block"
-                  id="ai-example-output-wrap"
-                  hidden
-                >
-                  <p class="ai-example-label">Output</p>
-                  <pre
-                    class="ai-example-pre"
-                    id="ai-example-output"
-                  ></pre>
-                  <p class="out-note" id="ai-example-meta"></p>
-                  <p class="out-note">
-                    <a href="#" id="ai-example-output-dl" download
-                      >Download example output</a
-                    >
-                    ·
-                    <a
-                      href="#"
-                      id="ai-example-transcript"
-                      target="_blank"
-                      rel="noopener"
-                      >Full transcript</a
-                    >
-                  </p>
-                </div>
+              <div class="pen-code-wrap" id="pen-code-wrap">
+                <pre class="pen-code" id="pre-code"><code id="pen-code"></code></pre>
+                <pre class="pen-code" id="pre-input" hidden><code id="pen-input"></code></pre>
               </div>
+            </div>
+
+            <div class="pen-result">
+              <div class="pen-res-head">
+                <span class="lbl">&#9654; Result</span>
+                <span class="pen-cmd" id="pen-cmd"></span>
+                <button class="pen-run" type="button" id="pen-run">
+                  &#9654; Replay run
+                </button>
+              </div>
+              <pre class="pen-console" id="pen-console" aria-live="polite"></pre>
+              <div class="pen-out">
+                <p class="pen-blurb" id="pen-blurb"></p>
+                <p id="pen-output"></p>
+              </div>
+              <div class="pen-links" id="pen-links"></div>
+              <div class="pen-src" id="pen-src"></div>
             </div>
           </div>
 
-          <aside class="ai-proof" aria-label="Verified sources">
-            <h2>Verified sources</h2>
-            <p>
-              Every answer links to the repository and cites the source file.
-              Sandbox runs are offline (timeout 10s, no network, no secrets).
+          <div class="pen-foot">
+            <p class="pen-foot-title">
+              Check your own file — local preview only, nothing is uploaded
             </p>
-            <ul>
-              <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/student-import-generator">Student Import Generator</a> · <span>student_import_generator.py:71</span> · <a href="../student-import-generator/demo-transcript.txt">transcript</a></li>
-              <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/adhesion-letter-compiler">Adhesion Letter Compiler</a> · <span>adhesion_letter_compiler.py:110</span> · <a href="../adhesion-letter-compiler/demo-transcript.txt">transcript</a></li>
-              <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/apprenticeship-quote-generator">Apprenticeship Quote Generator</a> · <span>apprenticeship_quote_generator.py:138</span> · <a href="../apprenticeship-quote-generator/demo-transcript.txt">transcript</a></li>
-              <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/financial-plan-builder">Financial Plan Builder</a> · <span>financial_plan_builder.py:53</span> · <a href="../financial-plan-builder/demo-transcript.txt">transcript</a></li>
-              <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/elearning-hours-monitor">E-Learning Hours Monitor</a> · <span>elearning_hours_monitor.py:300</span> · <a href="../elearning-hours-monitor/demo-transcript.txt">transcript</a></li>
-              <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/tutoring-hours-distributor">Tutoring Hours Distributor</a> · <span>tutoring_hours_distributor.py:124</span> · <a href="../tutoring-hours-distributor/demo-transcript.txt">transcript</a></li>
-              <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/attendance-register-filler">Attendance Register Filler</a> · <span>attendance_register_filler.py:50</span> · <a href="../attendance-register-filler/demo-transcript.txt">transcript</a></li>
-              <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/certificate-manager">Certificate Manager</a> · <span>certificate_manager.py:82</span> · <a href="../certificate-manager/demo-transcript.txt">transcript</a></li>
-              <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/transparency-certificates">Transparency Certificates</a> · <span>transparency_certificates.py:94</span> · <a href="../transparency-certificates/demo-transcript.txt">transcript</a></li>
-              <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/timesheet-generator">Project Timesheet Generator</a> · <span>timesheet_generator.py:55</span> · <a href="../timesheet-generator/demo-transcript.txt">transcript</a></li>
-              <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/funding-call-scraper">Funding Call Scraper</a> · <span>funding_calls_scraper.py:439</span> · <a href="../funding-call-scraper/demo-transcript.txt">transcript</a></li>
-              <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/regulation-search">Regulation Search Engine</a> · <span>regulation_search.py:166</span> · <a href="../regulation-search/demo-transcript.txt">transcript</a></li>
-              <li><a href="../social-graphics-pipeline/">Apprendistato Studio — LinkedIn Content Utility</a> · <span>local-first copy, visual prompts and downloadable graphics</span></li>
-            </ul>
-            <p>
-              <a href="https://github.com/andreabarduani-ui/Portfolio/actions/workflows/ci.yml"><img src="https://github.com/andreabarduani-ui/Portfolio/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
+            <div
+              class="ai-dropzone"
+              id="ai-dropzone"
+              tabindex="0"
+              role="button"
+              aria-label="Drop a text file here for a local preview. Nothing is uploaded."
+            >
+              <p>Drag &amp; drop a .txt or .csv file here, or</p>
+              <label class="ai-browse" for="ai-file">choose a file</label>
+              <input type="file" id="ai-file" accept=".txt,.csv,.md" hidden />
+              <p class="ai-drop-hint">
+                Max 500KB. Preview only — the file never leaves this page.
+              </p>
+            </div>
+            <p class="ai-drop-preview" id="ai-drop-preview" aria-live="polite"></p>
+            <p class="ai-drop-warn" id="ai-drop-warn" role="alert" hidden></p>
+          </div>
+
+          <noscript>
+            <p style="padding: 14px">
+              JavaScript is off: browse the 13 tools directly on
+              <a
+                href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects"
+                target="_blank"
+                rel="noopener"
+                >GitHub</a
+              >, with sample data in
+              <a href="demo-data/elearning-hours-monitor.json">demo-data/</a>.
             </p>
-          </aside>
+          </noscript>
         </div>
+
+        <!-- ============ CV ============ -->
+        <section id="cv" class="cv-sec" aria-label="Curriculum vitae">
+          <div class="sec-head">
+            <h2>CV — Andrea Barduani</h2>
+            <p>
+              Data-driven marketing professional with project management
+              skills. Full details below —
+              <a href="../../files/cv-andrea-barduani.pdf" target="_blank" rel="noopener"
+                >download the CV (PDF) &rarr;</a
+              >
+            </p>
+          </div>
+
+          <div class="cv-card">
+            <div class="cv-head">
+              <h3>Andrea Barduani</h3>
+              <span class="cv-role"
+                >Data-Driven Marketing Professional &amp; Project Manager</span
+              >
+              <span class="cv-contact"
+                >Rome, Italy 00152 ·
+                <a href="mailto:andrea.barduani@gmail.com">andrea.barduani@gmail.com</a> ·
+                +39 345 381 2689 ·
+                <a href="../../#top">Portfolio</a></span
+              >
+            </div>
+
+            <div class="cv-grid">
+              <div>
+                <h4>Profile</h4>
+                <div class="cv-block">
+                  <p>
+                    Recent graduate in Business Management and Marketing with a
+                    Master's programme in Digital E-Commerce Management &amp;
+                    CRM. Hands-on experience in project coordination, digital
+                    content creation, marketing campaigns and performance
+                    analytics. Proactive and organised, with a strong interest
+                    in web and IT management, AI tools and digital
+                    communications. Fluent in English.
+                  </p>
+                </div>
+
+                <h4>Experience</h4>
+                <div class="cv-block">
+                  <b>Accademia Informatica — Training company accredited to the Italian Ministry of Labour, Rome</b>
+                  <span>Training Coordinator &amp; Project Manager · 2025–Present</span>
+                  <ul>
+                    <li>Developed business strategies for corporate training courses funded by the European Social Fund (ESF+).</li>
+                    <li>Planned and executed marketing strategies aimed at customer acquisition and business growth.</li>
+                    <li>Conducted market analysis to identify emerging business needs and opportunities.</li>
+                    <li>Managed relationships with company executives and designed commercial training proposals.</li>
+                    <li>Created advanced reporting and performance dashboards using Power BI and Excel.</li>
+                    <li>Created digital content and communication materials for training programmes and promotional campaigns.</li>
+                    <li>Oversaw accounting processes and regulatory compliance activities.</li>
+                  </ul>
+                </div>
+                <div class="cv-block">
+                  <b>ADNKRONOS — Rome</b>
+                  <span>Assistant, Business Development Department · 2024</span>
+                  <ul>
+                    <li>Supported advertising and business development strategies.</li>
+                    <li>Analyzed news trends through professional journalistic monitoring software.</li>
+                    <li>Prepared daily press reviews and market reports.</li>
+                    <li>Assisted with accounting and administrative activities.</li>
+                  </ul>
+                </div>
+
+                <h4>Leadership &amp; activities</h4>
+                <div class="cv-block">
+                  <b>Comunità di Sant'Egidio — Rome</b>
+                  <span>Volunteer · 2016–2024</span>
+                  <ul>
+                    <li>Managed after-school tutoring programmes for disadvantaged youth over eight years of community service.</li>
+                    <li>Supported operational activities and assistance programmes in homeless shelters.</li>
+                    <li>Coordinated logistics and organization for local fundraising initiatives.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div>
+                <h4>Education</h4>
+                <div class="cv-block">
+                  <b>Sole 24 Ore Business School — Rome</b>
+                  <span>Master's Programme in Digital E-Commerce Management &amp; CRM · Apr. 2025 – Feb. 2026</span>
+                  <ul>
+                    <li>Relevant coursework: Data Studio dashboards, CRM and marketing campaigns (strategy and execution).</li>
+                  </ul>
+                </div>
+                <div class="cv-block">
+                  <b>Sapienza University of Rome</b>
+                  <span>MSc in Business Management and Marketing · Sept. 2023 – Oct. 2025</span>
+                </div>
+                <div class="cv-block">
+                  <b>Erasmus+ Programme — Lisbon, Portugal</b>
+                  <span>International Exchange Programme in Economics and Advertising · Mar. 2023 – Jul. 2023</span>
+                </div>
+
+                <h4>Skills &amp; interests</h4>
+                <div class="cv-block">
+                  <b>Technical</b>
+                  <div class="cv-skills">
+                    <span>Advanced Excel (KPI reporting)</span><span>Power BI</span
+                    ><span>Google Analytics</span><span>Data Studio</span
+                    ><span>Python</span><span>AI tools</span><span>Figma</span
+                    ><span>Canva</span>
+                  </div>
+                </div>
+                <div class="cv-block">
+                  <b>Business</b>
+                  <div class="cv-skills">
+                    <span>Project Management</span><span>Business Development</span
+                    ><span>Market Analysis</span><span>CRM</span
+                    ><span>Reporting &amp; Data Analysis</span
+                    ><span>Training Coordination</span>
+                  </div>
+                </div>
+                <div class="cv-block">
+                  <b>Languages</b>
+                  <div class="cv-skills">
+                    <span>Italian (Native)</span><span>English (C1)</span
+                    ><span>French (B1)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <a
+              class="cv-dl"
+              href="../../files/cv-andrea-barduani.pdf"
+              target="_blank"
+              rel="noopener"
+              >Download the CV (PDF) &darr;</a
+            >
+          </div>
+        </section>
+
+        <!-- ============ VERIFIED SOURCES ============ -->
+        <aside class="ai-proof" aria-label="Verified sources">
+          <h2>Verified sources</h2>
+          <p>
+            Every snippet above is a real excerpt of the repository, and every
+            answer cites the source file. Sandbox runs are offline (timeout 10s,
+            no network, no secrets) and use fictional data.
+          </p>
+          <ul>
+            <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/student-import-generator">Student Import Generator</a> · <span>student_import_generator.py:71</span> · <a href="../student-import-generator/demo-transcript.txt">transcript</a></li>
+            <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/adhesion-letter-compiler">Adhesion Letter Compiler</a> · <span>adhesion_letter_compiler.py:110</span> · <a href="../adhesion-letter-compiler/demo-transcript.txt">transcript</a></li>
+            <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/apprenticeship-quote-generator">Apprenticeship Quote Generator</a> · <span>apprenticeship_quote_generator.py:138</span> · <a href="../apprenticeship-quote-generator/demo-transcript.txt">transcript</a></li>
+            <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/financial-plan-builder">Financial Plan Builder</a> · <span>financial_plan_builder.py:53</span> · <a href="../financial-plan-builder/demo-transcript.txt">transcript</a></li>
+            <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/elearning-hours-monitor">E-Learning Hours Monitor</a> · <span>elearning_hours_monitor.py:300</span> · <a href="../elearning-hours-monitor/demo-transcript.txt">transcript</a></li>
+            <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/tutoring-hours-distributor">Tutoring Hours Distributor</a> · <span>tutoring_hours_distributor.py:124</span> · <a href="../tutoring-hours-distributor/demo-transcript.txt">transcript</a></li>
+            <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/attendance-register-filler">Attendance Register Filler</a> · <span>attendance_register_filler.py:50</span> · <a href="../attendance-register-filler/demo-transcript.txt">transcript</a></li>
+            <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/certificate-manager">Certificate Manager</a> · <span>certificate_manager.py:82</span> · <a href="../certificate-manager/demo-transcript.txt">transcript</a></li>
+            <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/transparency-certificates">Transparency Certificates</a> · <span>transparency_certificates.py:94</span> · <a href="../transparency-certificates/demo-transcript.txt">transcript</a></li>
+            <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/timesheet-generator">Project Timesheet Generator</a> · <span>timesheet_generator.py:55</span> · <a href="../timesheet-generator/demo-transcript.txt">transcript</a></li>
+            <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/funding-call-scraper">Funding Call Scraper</a> · <span>funding_calls_scraper.py:439</span> · <a href="../funding-call-scraper/demo-transcript.txt">transcript</a></li>
+            <li><a href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/regulation-search">Regulation Search Engine</a> · <span>regulation_search.py:166</span> · <a href="../regulation-search/demo-transcript.txt">transcript</a></li>
+            <li><a href="../social-graphics-pipeline/">Apprendistato Studio — LinkedIn Content Utility</a> · <span>local-first copy, visual prompts and downloadable graphics</span></li>
+          </ul>
+          <p>
+            <a href="https://github.com/andreabarduani-ui/Portfolio/actions/workflows/ci.yml"><img src="https://github.com/andreabarduani-ui/Portfolio/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
+          </p>
+        </aside>
 
         <p class="ai-note">
           Sample data (static JSON, no public backend):
-          <a href="demo-data/elearning-hours-monitor.json"
-            >elearning-hours-monitor.json</a
-          >
+          <a href="demo-data/elearning-hours-monitor.json">elearning-hours-monitor.json</a>
           ·
-          <a href="demo-data/student-import-generator.json"
-            >student-import-generator.json</a
-          >
+          <a href="demo-data/student-import-generator.json">student-import-generator.json</a>
           ·
-          <a href="demo-data/adhesion-letter-compiler.json"
-            >adhesion-letter-compiler.json</a
-          >
+          <a href="demo-data/adhesion-letter-compiler.json">adhesion-letter-compiler.json</a>
           ·
-          <a href="demo-data/apprenticeship-quote-generator.json"
-            >apprenticeship-quote-generator.json</a
-          >
+          <a href="demo-data/apprenticeship-quote-generator.json">apprenticeship-quote-generator.json</a>
           ·
-          <a href="demo-data/financial-plan-builder.json"
-            >financial-plan-builder.json</a
-          >
+          <a href="demo-data/financial-plan-builder.json">financial-plan-builder.json</a>
           ·
-          <a href="demo-data/tutoring-hours-distributor.json"
-            >tutoring-hours-distributor.json</a
-          >
+          <a href="demo-data/tutoring-hours-distributor.json">tutoring-hours-distributor.json</a>
           ·
-          <a href="demo-data/attendance-register-filler.json"
-            >attendance-register-filler.json</a
-          >
+          <a href="demo-data/attendance-register-filler.json">attendance-register-filler.json</a>
           ·
-          <a href="demo-data/certificate-manager.json"
-            >certificate-manager.json</a
-          >
+          <a href="demo-data/certificate-manager.json">certificate-manager.json</a>
           ·
-          <a href="demo-data/transparency-certificates.json"
-            >transparency-certificates.json</a
-          >
+          <a href="demo-data/transparency-certificates.json">transparency-certificates.json</a>
           ·
-          <a href="demo-data/timesheet-generator.json"
-            >timesheet-generator.json</a
-          >
+          <a href="demo-data/timesheet-generator.json">timesheet-generator.json</a>
           ·
-          <a href="demo-data/funding-call-scraper.json"
-            >funding-call-scraper.json</a
-          >
+          <a href="demo-data/funding-call-scraper.json">funding-call-scraper.json</a>
           ·
           <a href="demo-data/regulation-search.json">regulation-search.json</a>.
-          Sources:
-          <a
-            href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/elearning-hours-monitor"
-            target="_blank"
-            rel="noopener"
-            >e-learning monitor</a
-          >
-          ·
-          <a
-            href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/funding-call-scraper"
-            target="_blank"
-            rel="noopener"
-            >funding scraper</a
-          >
-          ·
-          <a
-            href="https://github.com/andreabarduani-ui/Portfolio/tree/main/projects/regulation-search"
-            target="_blank"
-            rel="noopener"
-            >regulation search</a
-          >.
+          CV:
+          <a href="../../files/cv-andrea-barduani.pdf" target="_blank" rel="noopener">files/cv-andrea-barduani.pdf</a>.
         </p>
 
         <!-- ============ CONTACT PANEL (mailto only, no backend) ============ -->
@@ -411,17 +446,15 @@
           <div>
             <span class="label">CV</span
             ><a
-              href="https://docs.google.com/document/d/1Ep9fzLmezB8vfBo2t9P-FeNKGO64nIWL/edit?usp=sharing&ouid=101196647938047170540&rtpof=true&sd=true"
+              href="../../files/cv-andrea-barduani.pdf"
               target="_blank"
               rel="noopener"
-              >CV</a
+              >CV (PDF)</a
             >
           </div>
           <div>
             <span class="label">Energy</span
-            ><a href="../../dashboard/"
-              >CSR Energy &amp; Emissions Intelligence</a
-            >
+            ><a href="../../dashboard/">CSR Energy &amp; Emissions Intelligence</a>
           </div>
         </div>
         <p style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap">
@@ -449,13 +482,15 @@
           >
         </p>
         <div class="copy">
-          © 2026 Andrea Barduani — Process Automation Portfolio. Personal design
-          projects; CSR dashboard is not an official thesis.
+          © 2026 Andrea Barduani — Data-Driven Marketing &amp; Project Management
+          Portfolio. Personal design projects; CSR dashboard is not an official
+          thesis.
         </div>
       </div>
     </footer>
 
-    <script src="chat-widget.js"></script>
+    <script src="showcase-data.js"></script>
+    <script src="showcase.js"></script>
     <script>
       // Contact panel: mailto only. No backend, no fetch, no data sent elsewhere.
       // Builds a pre-filled mailto: link from the form fields and opens the email app.

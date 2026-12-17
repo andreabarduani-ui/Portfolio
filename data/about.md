@@ -1,16 +1,20 @@
 # Andrea Barduani — About
 
-Digital marketing, communication and data in practice — every project turns
-research, data or a recurring workflow into a practical output.
+Data-driven marketing and project management in practice — every project
+turns research, data, KPIs or a recurring workflow into a practical output.
 
 ## Bio
-- Two masters: **Communication and Marketing** at Sapienza University of Rome,
-  and **Business Organization** at Il Sole 24 Ore Business School.
+- **Data-driven marketing professional with project management skills.**
+- Two masters: **Business Management and Marketing** at Sapienza University of
+  Rome, and **Digital E-Commerce Management & CRM** at Il Sole 24 Ore
+  Business School.
 - Focus: digital marketing, content, CRM, campaign planning, and turning
-  audience or market data into clear actions.
-- Marketing operations in practice: business strategy, customer acquisition
-  planning, market analysis and commercial offers in the funded-training
-  sector, including reporting, accounting and stakeholder delivery.
+  audience or market data into clear, measurable actions (KPIs, dashboards,
+  performance analytics with Power BI, Excel, Google Analytics, Data Studio).
+- Project management in practice: Training Coordinator & Project Manager in
+  the funded-training sector — business strategy, customer acquisition
+  planning, market analysis, commercial offers, reporting, accounting and
+  stakeholder delivery.
 
 ## Experience
 - **Accademia Informatica** (training company accredited by the Italian
@@ -43,7 +47,7 @@ BigQuery · Power BI · Chart.js · Google Data Studio (Looker Studio)
 
 ## Highlights
 - 19 projects across Python automation, data, strategy and web UI/UX,
-  including the AI assistant.
+  including the script showcase (code + input → output + CV).
 - Funding Call Scraper monitors 9 Italian interprofessional funding bodies.
 - E-Learning Hours Monitor at version 17.
 - CSR Energy & Emissions Intelligence dashboard: 5,000 companies, 260

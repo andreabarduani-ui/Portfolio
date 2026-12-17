@@ -1,10 +1,11 @@
-# Andrea Barduani — Digital Marketing, Communication & Automation Portfolio
+# Andrea Barduani — Data-Driven Marketing & Project Management Portfolio
 
 [![CI](https://github.com/andreabarduani-ui/Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/andreabarduani-ui/Portfolio/actions/workflows/ci.yml)
 
-Personal portfolio website focused on digital marketing and communication,
-supported by market research, data storytelling, web concepts and automation
-and content tools covering the lifecycle of funded training programs
+Personal portfolio website of a data-driven marketing professional with
+project management skills: market research, KPI dashboards, campaign planning
+and project coordination, plus web concepts and automation/content tools
+covering the lifecycle of funded training programs
 (launch → delivery → reporting).
 
 **Live site:** https://andreabarduani-ui.github.io/Portfolio/
